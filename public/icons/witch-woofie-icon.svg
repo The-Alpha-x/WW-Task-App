@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Witch-Woofie app icon">
+  <defs>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D5FF00"/>
+      <stop offset=".55" stop-color="#B9ED00"/>
+      <stop offset="1" stop-color="#79B900"/>
+    </linearGradient>
+    <linearGradient id="check" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E7EAE3"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#B9ED00" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#B9ED00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#080809"/>
+  <ellipse cx="256" cy="256" rx="215" ry="205" fill="url(#glow)"/>
+  <rect x="25" y="25" width="462" height="462" rx="102" fill="none" stroke="#B9ED00" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M91 177h58c17 0 29 8 38 23l55 91 39-63c11-18 23-27 40-27h27l-64 104-44 72c-11 18-24 27-42 27-17 0-30-9-41-27L91 177Z" fill="#000" opacity=".45" filter="url(#shadow)" transform="translate(0 9)"/>
+  <path d="M91 177h58c17 0 29 8 38 23l55 91 39-63c11-18 23-27 40-27h27l-64 104-44 72c-11 18-24 27-42 27-17 0-30-9-41-27L91 177Z" fill="url(#lime)"/>
+  <path d="M421 177h-27c-17 0-29 8-40 25l-56 91 35 57 18-29 70-144Z" fill="#B9ED00" opacity=".98"/>
+  <path d="m203 248 65 69 146-151c-26 1-49 13-69 35l-78 83-26-27c-11-11-24-14-38-9Z" fill="url(#check)"/>
+</svg>

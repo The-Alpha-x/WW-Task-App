@@ -1,7 +1,7 @@
 {
   "name": "Witch-Woofie",
   "short_name": "Witch-Woofie",
-  "description": "Plan, prioritise and complete your tasks.",
+  "description": "Witch-Woofie — your tasks, plans and everyday wins.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
