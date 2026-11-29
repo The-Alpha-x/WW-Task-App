@@ -22,8 +22,8 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "Task Manager",
-  description: "Plan, prioritise and complete your tasks.",
+  title: "Witch-Woofie",
+  description: "Witch-Woofie — your tasks, plans and everyday wins.",
   // The favicon, app/apple icons come from the files in this folder
   // (favicon.ico, icon.png, apple-icon.png); the web manifest is in /public.
   manifest: "/manifest.webmanifest",
