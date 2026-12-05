@@ -13,13 +13,17 @@ const firebaseConfig = {
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
 };
 
-export const isFirebaseConfigured = Object.values(firebaseConfig).every(
-  (value) => typeof value === "string" && value.length > 0,
-);
+export const isFirebaseConfigured = [
+  firebaseConfig.apiKey,
+  firebaseConfig.authDomain,
+  firebaseConfig.projectId,
+  firebaseConfig.appId,
+].every((value) => typeof value === "string" && value.length > 0);
 
-const firebaseApp = isFirebaseConfigured
+export const firebaseApp = isFirebaseConfigured
   ? getApps().length > 0
     ? getApp()
     : initializeApp(firebaseConfig)

@@ -29,6 +29,7 @@ import {
   type EventFormValues,
 } from "@/lib/events/form";
 import type { Event, EventType } from "@/types/event";
+import { requestServerNotification } from "@/lib/notifications/client";
 
 /**
  * Single home for every event-related Firestore operation.
@@ -338,6 +339,10 @@ export async function createEvent(
     await Promise.all(
       partnerIds.map((partnerId) => setDoc(eventDocument(partnerId, id), data)),
     );
+    const { firebaseAuth } = await import("@/lib/firebase");
+    if (firebaseAuth?.currentUser?.uid === userId) {
+      await requestServerNotification(firebaseAuth.currentUser, "event", id, "created");
+    }
   }
 
   return event;
@@ -415,6 +420,13 @@ export async function updateEvent(
           deleteDoc(eventDocument(partnerId, eventId)),
         ),
       );
+    }
+  }
+
+  if (isShared) {
+    const { firebaseAuth } = await import("@/lib/firebase");
+    if (firebaseAuth?.currentUser?.uid === userId) {
+      await requestServerNotification(firebaseAuth.currentUser, "event", eventId, "updated");
     }
   }
 
