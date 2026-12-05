@@ -170,12 +170,15 @@ async function googleAccessToken(env: Env, scopes: string): Promise<string> {
 async function firebaseIdToken(request: Request, env: Env): Promise<{ uid: string; email?: string }> {
   const authorization = request.headers.get("Authorization") || "";
   const match = authorization.match(/^Bearer\s+(.+)$/i);
-  if (!match) throw new HttpError(401, "Sign in is required.");
+  const token = match?.[1];
+  if (!token) throw new HttpError(401, "Sign in is required.");
   try {
-    const segments = match[1].split(".");
+    const segments = token.split(".");
     if (segments.length !== 3) throw new Error("Malformed token.");
-    const header = JSON.parse(new TextDecoder().decode(base64UrlDecode(segments[0]))) as { alg?: string; kid?: string };
-    const payload = JSON.parse(new TextDecoder().decode(base64UrlDecode(segments[1]))) as Record<string, unknown>;
+    const [encodedHeader, encodedPayload, encodedSignature] = segments;
+    if (!encodedHeader || !encodedPayload || !encodedSignature) throw new Error("Malformed token.");
+    const header = JSON.parse(new TextDecoder().decode(base64UrlDecode(encodedHeader))) as { alg?: string; kid?: string };
+    const payload = JSON.parse(new TextDecoder().decode(base64UrlDecode(encodedPayload))) as Record<string, unknown>;
     if (header.alg !== "RS256" || !header.kid) throw new Error("Unsupported token algorithm.");
     let keys = await firebaseJwks();
     let jwk = keys.find((key) => (key as JsonWebKey & { kid?: string }).kid === header.kid);
@@ -189,8 +192,8 @@ async function firebaseIdToken(request: Request, env: Env): Promise<{ uid: strin
     const valid = await crypto.subtle.verify(
       "RSASSA-PKCS1-v1_5",
       publicKey,
-      base64UrlDecode(segments[2]),
-      new TextEncoder().encode(`${segments[0]}.${segments[1]}`),
+      base64UrlDecode(encodedSignature),
+      new TextEncoder().encode(`${encodedHeader}.${encodedPayload}`),
     );
     const now = Math.floor(Date.now() / 1000);
     const audience = payload.aud;
