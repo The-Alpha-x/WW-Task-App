@@ -146,7 +146,6 @@ export function ActiveTaskCard({
       onPointerUp={resetPress}
       onPointerCancel={resetPress}
       onPointerLeave={resetPress}
-      aria-description={`Hold to ${task.completed ? "reopen" : "mark complete"}`}
       className={cn(
         "surface-card relative select-none overflow-hidden p-4 transition-all duration-fast ease-standard hover:bg-surface-raised sm:p-5",
         holdPhase === "pressing" && "scale-[0.985] ring-1 ring-lime/60",

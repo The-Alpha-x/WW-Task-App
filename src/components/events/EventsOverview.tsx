@@ -392,13 +392,13 @@ export function EventsOverview({
                       aria-label={`${formatCompactDate(day.date)}, ${count} ${count === 1 ? "event" : "events"}`}
                       onClick={() => setSelectedDate(day.date)}
                       className={cn(
-                        "flex flex-col items-center justify-center gap-1 rounded-2xl px-1 py-3 transition-all duration-base ease-standard sm:rounded-full sm:py-3",
+                        "flex flex-col items-center justify-center gap-1 rounded-2xl border border-transparent px-1 py-3 transition-all duration-base ease-standard sm:rounded-full sm:py-3",
                         isBeforeCurrentMonth && "cursor-not-allowed opacity-35",
                         isSelected
                           ? "bg-lime text-ink"
                           : day.isToday
-                            ? "bg-surface-raised text-on-dark ring-1 ring-ring"
-                            : "bg-surface text-on-dark ring-1 ring-glass-border/10 hover:bg-surface-raised",
+                            ? "bg-surface-raised text-on-dark border-ring"
+                            : "bg-surface text-on-dark border-glass-border/10 hover:bg-surface-raised",
                       )}
                     >
                       <span

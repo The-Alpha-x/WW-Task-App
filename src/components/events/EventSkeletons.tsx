@@ -26,15 +26,3 @@ export function EventListSkeleton({ count = 3 }: { count?: number }) {
   );
 }
 
-/** Loading placeholder for the details view. */
-export function EventDetailsSkeleton() {
-  return (
-    <div role="status" aria-live="polite" className="flex animate-pulse flex-col gap-5">
-      <span className="sr-only">Loading this event</span>
-      <div aria-hidden="true" className="h-10 w-3/4 rounded-full bg-surface" />
-      <div aria-hidden="true" className="h-5 w-1/2 rounded-full bg-surface" />
-      <div aria-hidden="true" className="h-40 rounded-lg bg-surface" />
-      <div aria-hidden="true" className="h-32 rounded-lg bg-surface" />
-    </div>
-  );
-}

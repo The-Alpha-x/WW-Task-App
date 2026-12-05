@@ -511,12 +511,12 @@ export function TasksOverview({ tasks, userId }: TasksOverviewProps) {
                       aria-label={`${formatCompactDate(day.date)}, ${pluralTasks(count)}`}
                       onClick={() => setSelectedDate(day.date)}
                       className={cn(
-                        "flex flex-col items-center justify-center gap-1 rounded-2xl px-1 py-3 transition-all duration-base ease-standard sm:rounded-full sm:py-3",
+                        "flex flex-col items-center justify-center gap-1 rounded-2xl border border-transparent px-1 py-3 transition-all duration-base ease-standard sm:rounded-full sm:py-3",
                         isSelected
                           ? "bg-lime text-ink"
                           : day.isToday
-                            ? "bg-surface-raised text-on-dark ring-1 ring-ring"
-                            : "bg-surface text-on-dark ring-1 ring-glass-border/10 hover:bg-surface-raised",
+                            ? "bg-surface-raised text-on-dark border-ring"
+                            : "bg-surface text-on-dark border-glass-border/10 hover:bg-surface-raised",
                       )}
                     >
                       <span
