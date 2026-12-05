@@ -15,6 +15,7 @@ import { getLocalDate, getLocalTime } from "@/lib/date-time";
 import { getTaskGroup } from "@/lib/tasks/display";
 import { createTaskFormSchema, type TaskFormSubmission } from "@/lib/tasks/form";
 import type { Task, TaskGroup, TaskType } from "@/types/task";
+import { requestServerNotification } from "@/lib/notifications/client";
 
 /**
  * Single home for every task-related Firestore operation.
@@ -154,6 +155,7 @@ export async function saveTask(userId: string, task: Task): Promise<void> {
   // new and edited tasks never store a time field.
   const { id, time, ...rest } = task;
   const payload = time ? { ...rest, time } : rest;
+  const existing = await getDoc(taskDocument(userId, id));
   await setDoc(taskDocument(userId, id), payload);
 
   if (task.type === "shared") {
@@ -163,6 +165,15 @@ export async function saveTask(userId: string, task: Task): Promise<void> {
         setDoc(taskDocument(partnerId, id), payload),
       ),
     );
+    const { firebaseAuth } = await import("@/lib/firebase");
+    if (firebaseAuth?.currentUser?.uid === userId) {
+      await requestServerNotification(
+        firebaseAuth.currentUser,
+        "task",
+        id,
+        existing.exists() ? "updated" : "created",
+      );
+    }
   }
 }
 
@@ -196,9 +207,9 @@ export async function updateTask(
   const existing = await getDoc(ref);
   await updateDoc(ref, updates);
 
-  const isShared =
-    updates.type === "shared" ||
-    (existing.exists() && existing.data()?.type === "shared");
+  const wasShared = existing.exists() && existing.data()?.type === "shared";
+  const remainsShared = (updates.type ?? existing.data()?.type) === "shared";
+  const isShared = updates.type === "shared" || wasShared;
   if (isShared) {
     const partnerIds = await getPartnerUserIds(userId);
     await Promise.all(
@@ -208,6 +219,12 @@ export async function updateTask(
         }),
       ),
     );
+    if (remainsShared) {
+      const { firebaseAuth } = await import("@/lib/firebase");
+      if (firebaseAuth?.currentUser?.uid === userId) {
+        await requestServerNotification(firebaseAuth.currentUser, "task", taskId, "updated");
+      }
+    }
   }
 }
 

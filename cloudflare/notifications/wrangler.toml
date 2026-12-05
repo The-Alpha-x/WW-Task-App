@@ -1,0 +1,12 @@
+name = "witch-woofie-notifications"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "replace-with-your-firebase-project-id"
+APP_TIME_ZONE = "Asia/Colombo"
+APP_BASE_URL = "https://ww-task-app.pages.dev"
+ALLOWED_ORIGIN = "https://ww-task-app.pages.dev"
+
+[triggers]
+crons = ["*/5 * * * *"]
